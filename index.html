@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Configurações — KONEΛT</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      background: #f8f9fa;
+      color: #111111;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    #screen-bloqueios {
+      background: #ffffff;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      color: #111111;
+      flex-shrink: 0;
+    }
+
+    .clickable {
+      cursor: pointer;
+    }
+
+    .subscreen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px 96px;
+    }
+
+    /* CABEÇALHO CONFIGURAÇÕES */
+    .config-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      background: #f8f9fa;
+      flex-shrink: 0;
+    }
+
+    .config-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .config-header-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .config-brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #222222;
+      letter-spacing: 0.1px;
+      line-height: 1.1;
+    }
+
+    .config-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0b0b0c;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .config-gear-icon {
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CABEÇALHO SUBTELAS */
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px 14px;
+      background: #f8f9fa;
+      flex-shrink: 0;
+    }
+
+    #screen-bloqueios .sub-header {
+      background: #ffffff;
+    }
+
+    .sub-header-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b0b0c;
+      letter-spacing: -0.3px;
+    }
+
+    /* LISTA PRINCIPAL DE CONFIGURAÇÕES */
+    .config-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 16px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .config-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6px 14px;
+    }
+
+    .config-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .config-hero-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111111;
+      flex-shrink: 0;
+    }
+
+    .config-hero-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    .config-hero-subtitle {
+      font-size: 13px;
+      color: #8e8e93;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .config-group-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #7c828d;
+      padding: 14px 4px 10px;
+    }
+
+    .config-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .config-item-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 54px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid #eceef2;
+      border-radius: 16px;
+      transition: background-color 0.15s ease;
+    }
+
+    .config-item-pill:active {
+      background: #f2f4f7;
+    }
+
+    .config-item-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .config-outline-icon {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111111;
+      flex-shrink: 0;
+    }
+
+    .config-item-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .config-item-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    .config-item-sub {
+      font-size: 12px;
+      color: #8e8e93;
+    }
+
+    .chevron-right {
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* CARDS AGRUPADOS E INDIVIDUAIS */
+    .surface-card {
+      background: #ffffff;
+      border: 1px solid #eceef2;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .card-group-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #111111;
+      padding: 14px 16px 8px;
+    }
+
+    .list-group-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #5c6066;
+      padding: 12px 4px 8px;
+    }
+
+    .row-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .row-link + .row-link {
+      border-top: 1px solid #f1f2f5;
+    }
+
+    .row-link:active {
+      background: #f5f6f8;
+    }
+
+    .row-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    .row-desc {
+      font-size: 13px;
+      color: #6e737b;
+      line-height: 1.38;
+      margin-top: 3px;
+    }
+
+    .personal-field {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .personal-field + .personal-field {
+      border-top: 1px solid #f1f2f5;
+    }
+
+    .personal-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111111;
+    }
+
+    .personal-value {
+      font-size: 13px;
+      color: #8e8e93;
+      min-height: 16px;
+    }
+
+    /* SWITCHES (NOTIFICAÇÕES) */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+
+    .switch-row + .switch-row {
+      border-top: 1px solid #f2f3f6;
+    }
+
+    .switch-label {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #111111;
+      line-height: 1.3;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #111111;
+      transition: 0.2s ease;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s ease;
+      border-radius: 50%;
+    }
+
+    input:not(:checked) + .slider {
+      background-color: #d1d5db;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* OPÇÕES EM CARTÃO COM RADIO (IDIOMAS & PRIVACIDADE DA CONTA) */
+    .option-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .choice-card-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #eceef2;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .choice-card-item:active {
+      background: #f2f4f7;
+    }
+
+    .choice-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.25;
+    }
+
+    .choice-card-sub {
+      font-size: 13px;
+      color: #6e737b;
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #4b5563;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .choice-card-item.selected .radio-dot {
+      border-color: #111111;
+    }
+
+    .choice-card-item.selected .radio-dot::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #111111;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* MINHAS ATIVIDADES */
+    .metric-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .metric-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid #eceef2;
+      border-radius: 16px;
+    }
+
+    .metric-count {
+      font-size: 15px;
+      font-weight: 500;
+      color: #111111;
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: #6e737b;
+      margin-top: 2px;
+    }
+
+    .trash-btn {
+      background: none;
+      border: none;
+      color: #222222;
+      cursor: pointer;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .trash-btn:active {
+      background: #f2f4f7;
+    }
+
+    .history-row {
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-row + .history-row {
+      border-top: 1px solid #f1f2f5;
+    }
+
+    .history-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #111111;
+    }
+
+    .history-time {
+      font-size: 12.5px;
+      color: #7c828d;
+    }
+
+    /* CONTAS BLOQUEADAS */
+    .search-box {
+      padding: 4px 16px 10px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      stroke: #8e8e93;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 16px 0 40px;
+      border-radius: 999px;
+      border: none;
+      background: #f1f2f4;
+      font-size: 14px;
+      color: #111111;
+      outline: none;
+    }
+
+    .tabs-bar {
+      display: flex;
+      border-bottom: 1px solid #eceef2;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 13px 0;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #7c828d;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #111111;
+      border-bottom-color: #111111;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .empty-msg {
+      padding: 110px 20px 40px;
+      text-align: center;
+      color: #7c828d;
+      font-size: 14px;
+    }
+
+    /* DELETAR / DESATIVAR CONTA */
+    .delete-intro-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0b0b0c;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    .delete-intro-desc {
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .delete-choice-item {
+      padding: 14px 4px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .delete-choice-item + .delete-choice-item {
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* CENTRAL DE AJUDA */
+    .help-hero-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0b0b0c;
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .help-quick-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid #eceef2;
+      border-radius: 16px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .help-quick-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .help-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f1f3f6;
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .help-quick-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #111111;
+      line-height: 1.3;
+    }
+
+    .help-notice-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #eceef2;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0 18px;
+      color: #4b5563;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .help-notice-divider {
+      width: 1px;
+      height: 30px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .form-field-group {
+      margin-bottom: 14px;
+    }
+
+    .form-field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .form-input-pill,
+    .form-select-pill {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid #dfe3e8;
+      background: #ffffff;
+      padding: 0 16px;
+      font-size: 14px;
+      color: #111111;
+      outline: none;
+    }
+
+    .form-input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input-with-icon svg {
+      position: absolute;
+      left: 15px;
+      color: #6e737b;
+      pointer-events: none;
+    }
+
+    .form-input-with-icon .form-input-pill {
+      padding-left: 42px;
+    }
+
+    /* QUERO SAIR */
+    .logout-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 28px 90px;
+    }
+
+    .logout-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0b0b0c;
+      margin-bottom: 14px;
+    }
+
+    .logout-text {
+      font-size: 14.5px;
+      color: #4b5563;
+      line-height: 1.5;
+      max-width: 300px;
+      margin-bottom: 14px;
+    }
+
+    /* BOTÃO SALVAR FLUTUANTE NO CANTO INFERIOR DIREITO */
+    .floating-save-wrap {
+      position: absolute;
+      right: 18px;
+      bottom: 20px;
+      z-index: 20;
+    }
+
+    .btn-save-pill {
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      background: #9ca0a8;
+      color: #111111;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-save-pill:active {
+      background: #878b94;
+    }
+
+    /* TELAS LEGAIS */
+    .legal-top-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #f6f7f9;
+      flex-shrink: 0;
+    }
+
+    .legal-top-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b0b0c;
+      letter-spacing: -0.3px;
+    }
+
+    .legal-scroll {
+      padding: 6px 16px 24px;
+    }
+
+    .legal-card {
+      background: #ffffff;
+      border: 1px solid #eceef2;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .legal-card h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #111111;
+      margin-bottom: 10px;
+    }
+
+    .legal-card p,
+    .legal-card li {
+      font-size: 13.5px;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .legal-card ol,
+    .legal-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .legal-footer-bar {
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111827;
+      flex-shrink: 0;
+    }
+
+    .legal-check-muted {
+      width: 17px;
+      height: 17px;
+      accent-color: #cbd5e1;
+      opacity: 0.75;
+    }
+
+    /* BOTTOM-SHEET EXCLUIR / DESATIVAR CONTA */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 1500;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.show {
+      display: flex;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      background: #f4f5f7;
+      border-radius: 28px 28px 0 0;
+      padding: 12px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      color: #111111;
+    }
+
+    .sheet-desc {
+      font-size: 13.5px;
+      color: #6e737b;
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .delete-form-group {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .delete-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .delete-input {
+      width: 100%;
+      height: 46px;
+      border: 1px solid #d4d4d8;
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 14px;
+      color: #111111;
+      outline: none;
+      background: #fef9c3;
+    }
+
+    .sheet-corner-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    /* TOAST */
+    .mini-toast {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -10px);
+      background: #18181b;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+
+    .mini-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ================= 1. CONFIGURAÇÕES ================= -->
+    <section id="screen-config" class="screen active">
+      <header class="config-header">
+        <div class="config-header-left">
+          <button type="button" class="icon-btn" onclick="toast('Voltar ao perfil')" aria-label="Voltar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <div class="config-header-titles">
+            <span class="config-brand-sub">Systendance</span>
+            <h1 class="config-title">Configurações</h1>
+          </div>
+        </div>
+        <div class="config-gear-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </div>
+      </header>
+
+      <main class="config-list">
+        <!-- CENTRAL DE CONTAS -->
+        <div class="config-hero-row clickable" onclick="go('central-contas')">
+          <div class="config-hero-left">
+            <div class="config-hero-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <circle cx="12" cy="9.5" r="2.6"></circle>
+                <path d="M6.8 18.8a6.2 6.2 0 0 1 10.4 0"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="config-hero-title">Central de contas</div>
+              <div class="config-hero-subtitle">Veja suas informações</div>
+            </div>
+          </div>
+          <div class="chevron-right">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- GRUPO 1 -->
+        <div class="config-group-label">Como você usa o Koneat</div>
+        <div class="config-group-list">
+          <div class="config-item-pill clickable" onclick="go('notificacoes')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              </div>
+              <div class="config-item-text-wrap">
+                <span class="config-item-title">Notificações</span>
+                <span class="config-item-sub" id="statusNotifText" style="display:none;">Ativadas</span>
+              </div>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="config-item-pill clickable" onclick="go('privacidade-conta')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1" fill="currentColor"></circle></svg>
+              </div>
+              <div class="config-item-text-wrap">
+                <span class="config-item-title">Privacidade da conta</span>
+                <span class="config-item-sub" id="statusPrivText" style="display:none;">Conta pública</span>
+              </div>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="config-item-pill clickable" onclick="go('idiomas')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a14 14 0 0 1 3.6 9 14 14 0 0 1-3.6 9 14 14 0 0 1-3.6-9 14 14 0 0 1 3.6-9z"></path></svg>
+              </div>
+              <div class="config-item-text-wrap">
+                <span class="config-item-title">Idiomas</span>
+                <span class="config-item-sub" id="subtitleIdioma" style="display:none;">Português (Brasil)</span>
+              </div>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="config-item-pill clickable" onclick="go('atividades')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <span class="config-item-title">Ver minhas atividades</span>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRUPO 2 -->
+        <div class="config-group-label">Mais moldes úteis</div>
+        <div class="config-group-list">
+          <div class="config-item-pill clickable" onclick="go('bloqueios')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line></svg>
+              </div>
+              <span class="config-item-title">Contas bloqueadas</span>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="config-item-pill clickable" onclick="go('privacidade')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9z"></path><polyline points="9.5 12 11.2 13.7 14.8 10.2"></polyline></svg>
+              </div>
+              <span class="config-item-title">Privacidade</span>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="config-item-pill clickable" onclick="go('termos')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><polyline points="14 3 14 8 19 8"></polyline><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="13" y2="17"></line></svg>
+              </div>
+              <span class="config-item-title">Termos</span>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRUPO 3 -->
+        <div class="config-group-label">Opções pessoais e suporte</div>
+        <div class="config-group-list">
+          <div class="config-item-pill clickable" onclick="go('deletar-conta')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </div>
+              <span class="config-item-title">Deletar minha conta</span>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="config-item-pill clickable" onclick="go('ajuda')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2.4-2.5 2.4"></path><circle cx="12" cy="16.5" r="0.8" fill="currentColor"></circle></svg>
+              </div>
+              <span class="config-item-title">Pedir ajuda</span>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="config-item-pill clickable" onclick="go('sair')">
+            <div class="config-item-left">
+              <div class="config-outline-icon">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"></path><polyline points="16 16 20 12 16 8"></polyline><line x1="11" y1="12" x2="20" y2="12"></line></svg>
+              </div>
+              <span class="config-item-title">Quero sair</span>
+            </div>
+            <div class="chevron-right">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ================= 2. CENTRAL DE CONTAS ================= -->
+    <section id="screen-central-contas" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Central de contas</h1>
+      </header>
+      <main class="subscreen-scroll">
+        <div class="surface-card">
+          <div class="row-link" onclick="toast('Visualizando informações da conta')">
+            <div>
+              <div class="row-title">Ver conta</div>
+              <div class="row-desc">Confira as informações da sua conta e gerencie suas preferências.</div>
+            </div>
+            <div class="chevron-right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+          <div class="row-link" onclick="toast('Alterar senha')">
+            <div>
+              <div class="row-title">Alterar senha</div>
+              <div class="row-desc">Escolha uma nova senha para sua conta.</div>
+            </div>
+            <div class="chevron-right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="card-group-title">Informações pessoais</div>
+          <div class="personal-field">
+            <span class="personal-label">Nome de usuário</span>
+            <span class="personal-value" id="ccUsername"></span>
+          </div>
+          <div class="personal-field">
+            <span class="personal-label">Nome</span>
+            <span class="personal-value" id="ccName"></span>
+          </div>
+          <div class="personal-field">
+            <span class="personal-label">Status de conta</span>
+            <span class="personal-value" id="ccStatus">Ativa</span>
+          </div>
+          <div class="personal-field">
+            <span class="personal-label">Data de nascimento</span>
+            <span class="personal-value" id="ccBirth"></span>
+          </div>
+          <div class="personal-field">
+            <span class="personal-label">Gênero</span>
+            <span class="personal-value" id="ccGender"></span>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ================= 3. NOTIFICAÇÕES ================= -->
+    <section id="screen-notificacoes" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Notificações</h1>
+      </header>
+      <main class="subscreen-scroll">
+        <div class="surface-card">
+          <div class="card-group-title">Canais de recebimento</div>
+          <div class="switch-row">
+            <span class="switch-label">Ativar aviso via Push</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="switch-row">
+            <span class="switch-label">Ativar aviso via E-mail</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="card-group-title">Suas atividades</div>
+          <div class="switch-row">
+            <span class="switch-label">Novos seguidores e pedidos</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="switch-row">
+            <span class="switch-label">Curtidas e reações</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="switch-row">
+            <span class="switch-label">Comentários e respostas</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="switch-row">
+            <span class="switch-label">Menções e marcações</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="switch-row">
+            <span class="switch-label">Mensagens</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="switch-row">
+            <span class="switch-label">Publicações de perfis que você segue</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="card-group-title">Atualizações</div>
+          <div class="switch-row">
+            <span class="switch-label">Avisos e novidades</span>
+            <label class="switch"><input type="checkbox" class="notif-toggle" checked><span class="slider"></span></label>
+          </div>
+        </div>
+      </main>
+      <div class="floating-save-wrap">
+        <button type="button" class="btn-save-pill" onclick="saveNotifications()">Salvar notificações</button>
+      </div>
+    </section>
+
+    <!-- ================= 4. PRIVACIDADE DA CONTA ================= -->
+    <section id="screen-privacidade-conta" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Privacidade da conta</h1>
+      </header>
+      <main class="subscreen-scroll">
+        <div class="option-stack">
+          <div class="choice-card-item" data-privacy="Conta pública" onclick="choosePrivacyCard(this)">
+            <div>
+              <div class="choice-card-title">Conta pública</div>
+              <div class="choice-card-sub">Qualquer pessoa poderá ver seus posts, virais e stories, suas atividades externas estará expostas.</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+
+          <div class="choice-card-item selected" data-privacy="Conta privada" onclick="choosePrivacyCard(this)">
+            <div>
+              <div class="choice-card-title">Conta privada</div>
+              <div class="choice-card-sub">Quando sua conta é privada, somente os seguidores que você aprova poderão ver o que você compartilhar, como fotos, vídeos, stories bem como sua lista de seguidores e pessoas que você segue.</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+        </div>
+      </main>
+      <div class="floating-save-wrap">
+        <button type="button" class="btn-save-pill" onclick="savePrivacy()">Salvar alterações</button>
+      </div>
+    </section>
+
+    <!-- ================= 5. IDIOMAS ================= -->
+    <section id="screen-idiomas" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Selecione seu idioma</h1>
+      </header>
+      <main class="subscreen-scroll">
+        <div class="list-group-label">Idiomas sugeridos</div>
+        <div class="option-stack">
+          <div class="choice-card-item selected" data-lang="Português (Brasil)" onclick="chooseLangCard(this)">
+            <div>
+              <div class="choice-card-title">Português (Brasil)</div>
+              <div class="choice-card-sub">Português (Brasil)</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+          <div class="choice-card-item" data-lang="English (UK)" onclick="chooseLangCard(this)">
+            <div>
+              <div class="choice-card-title">English (UK)</div>
+              <div class="choice-card-sub">Inglês (UK)</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+          <div class="choice-card-item" data-lang="Español (España)" onclick="chooseLangCard(this)">
+            <div>
+              <div class="choice-card-title">Español (España)</div>
+              <div class="choice-card-sub">Espanhol (España)</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+        </div>
+
+        <div class="list-group-label">Outros idiomas</div>
+        <div class="option-stack">
+          <div class="choice-card-item" data-lang="English (US)" onclick="chooseLangCard(this)">
+            <div>
+              <div class="choice-card-title">English (US)</div>
+              <div class="choice-card-sub">Inglês (US)</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+          <div class="choice-card-item" data-lang="Français (France)" onclick="chooseLangCard(this)">
+            <div>
+              <div class="choice-card-title">Français (France)</div>
+              <div class="choice-card-sub">Francês (France)</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+          <div class="choice-card-item" data-lang="Italiano" onclick="chooseLangCard(this)">
+            <div>
+              <div class="choice-card-title">Italiano</div>
+              <div class="choice-card-sub">Italiano</div>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+        </div>
+      </main>
+      <div class="floating-save-wrap">
+        <button type="button" class="btn-save-pill" onclick="saveLanguage()">Salvar idioma</button>
+      </div>
+    </section>
+
+    <!-- ================= 6. MINHAS ATIVIDADES ================= -->
+    <section id="screen-atividades" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Minhas atividades</h1>
+      </header>
+      <main class="subscreen-scroll">
+        <div class="list-group-label">Resumo da conta</div>
+        <div class="metric-stack">
+          <div class="metric-card" data-metric="Curtidas">
+            <div>
+              <div class="metric-count" id="act-curtidas">0</div>
+              <div class="metric-label">Curtidas</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-curtidas', 'Curtidas')" aria-label="Limpar Curtidas">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="metric-card" data-metric="Comentários">
+            <div>
+              <div class="metric-count" id="act-comentarios">0</div>
+              <div class="metric-label">Comentários</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-comentarios', 'Comentários')" aria-label="Limpar Comentários">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="metric-card" data-metric="Reposts">
+            <div>
+              <div class="metric-count" id="act-reposts">0</div>
+              <div class="metric-label">Reposts</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-reposts', 'Reposts')" aria-label="Limpar Reposts">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="metric-card" data-metric="Marcações">
+            <div>
+              <div class="metric-count" id="act-marcacoes">0</div>
+              <div class="metric-label">Marcações</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-marcacoes', 'Marcações')" aria-label="Limpar Marcações">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="metric-card" data-metric="Encaminhamentos">
+            <div>
+              <div class="metric-count" id="act-encaminhamentos">0</div>
+              <div class="metric-label">Encaminhamentos</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-encaminhamentos', 'Encaminhamentos')" aria-label="Limpar Encaminhamentos">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="metric-card" data-metric="Pesquisas recentes">
+            <div>
+              <div class="metric-count" id="act-pesquisas">0</div>
+              <div class="metric-label">Pesquisas recentes</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-pesquisas', 'Pesquisas recentes')" aria-label="Limpar Pesquisas recentes">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="list-group-label">Conteúdos compartilhados</div>
+        <div class="metric-stack">
+          <div class="metric-card" data-metric="Posts">
+            <div>
+              <div class="metric-count" id="act-posts">0</div>
+              <div class="metric-label">Posts</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-posts', 'Posts')" aria-label="Limpar Posts">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="metric-card" data-metric="Stories">
+            <div>
+              <div class="metric-count" id="act-stories">0</div>
+              <div class="metric-label">Stories</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-stories', 'Stories')" aria-label="Limpar Stories">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+          <div class="metric-card" data-metric="Virais">
+            <div>
+              <div class="metric-count" id="act-virais">0</div>
+              <div class="metric-label">Virais</div>
+            </div>
+            <button type="button" class="trash-btn" onclick="clearMetric('act-virais', 'Virais')" aria-label="Limpar Virais">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="list-group-label">Histórico de atividades</div>
+        <div class="surface-card">
+          <div class="history-row">
+            <span class="history-title">Entrou na conta</span>
+            <span class="history-time">Há 1 hora</span>
+          </div>
+          <div class="history-row">
+            <span class="history-title">Conta criada no Koneat</span>
+            <span class="history-time">Recentemente</span>
+          </div>
+          <div class="history-row">
+            <span class="history-title">Atualizações</span>
+            <span class="history-time">Alterações recentes na conta</span>
+          </div>
+        </div>
+      </main>
+      <div class="floating-save-wrap">
+        <button type="button" class="btn-save-pill" onclick="toast('Alterações salvas')">Salvar alterações</button>
+      </div>
+    </section>
+
+    <!-- ================= 7. CONTAS BLOQUEADAS ================= -->
+    <section id="screen-bloqueios" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Contas bloqueadas</h1>
+      </header>
+      <div class="search-box">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" placeholder="Explorar contas">
+        </div>
+      </div>
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" onclick="switchBlockTab(event, 'tab-bloqueadas')">Bloqueadas</button>
+        <button type="button" class="tab-btn" onclick="switchBlockTab(event, 'tab-restritas')">Restritas</button>
+      </div>
+      <div class="subscreen-scroll">
+        <div id="tab-bloqueadas" class="tab-panel active">
+          <div class="empty-msg">Ainda não há contas bloqueadas ou restritas</div>
+        </div>
+        <div id="tab-restritas" class="tab-panel">
+          <div class="empty-msg">Ainda não há contas bloqueadas ou restritas</div>
+        </div>
+      </div>
+      <div class="floating-save-wrap">
+        <button type="button" class="btn-save-pill" onclick="toast('Alterações salvas')">Salvar alterações</button>
+      </div>
+    </section>
+
+    <!-- ================= 8. PRIVACIDADE ================= -->
+    <section id="screen-privacidade" class="screen">
+      <header class="legal-top-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="legal-top-title">Política de Privacidade</h1>
+      </header>
+      <main class="subscreen-scroll legal-scroll">
+        <section class="legal-card">
+          <h2>POLÍTICA DE PRIVACIDADE — KONEAT START</h2>
+          <p>O KONEAT lite respeita a privacidade dos usuários e busca tratar seus dados pessoais de forma transparente, segura e compatível com a legislação aplicável, incluindo a Lei Geral de Proteção de Dados Pessoais (LGPD).</p>
+          <ol>
+            <li><strong>Dados coletados:</strong> A plataforma poderá tratar dados fornecidos pelo usuário durante o cadastro e o uso do serviço, bem como informações técnicas para funcionamento e segurança.</li>
+            <li><strong>Finalidades do tratamento:</strong> Os dados poderão ser utilizados para administrar contas, disponibilizar funcionalidades, prestar suporte e cumprir obrigações legais.</li>
+            <li><strong>Publicidade:</strong> Quando houver publicidade personalizada, o KONEAT informará as práticas aplicáveis e respeitará os requisitos legais e as escolhas dos usuários.</li>
+            <li><strong>Compartilhamento:</strong> Os dados poderão ser compartilhados com prestadores de serviços necessários à operação da plataforma ou autoridades com fundamento legal.</li>
+            <li><strong>Segurança e conservação:</strong> Adotamos medidas técnicas e administrativas razoáveis para proteger os dados pessoais.</li>
+            <li><strong>Direitos dos usuários:</strong> O usuário poderá solicitar informações sobre o tratamento de seus dados e exercer direitos como acesso, correção e exclusão.</li>
+            <li><strong>Exclusão da conta:</strong> O usuário poderá solicitar a exclusão da conta pelos meios disponibilizados pela plataforma.</li>
+          </ol>
+        </section>
+      </main>
+      <div class="legal-footer-bar">
+        <input type="checkbox" id="chkPrivacidade" class="legal-check-muted" checked disabled>
+        <label for="chkPrivacidade">Eu concordo com a Política de Privacidade.</label>
+      </div>
+    </section>
+
+    <!-- ================= 9. TERMOS ================= -->
+    <section id="screen-termos" class="screen">
+      <header class="legal-top-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="legal-top-title">Termos e Políticas</h1>
+      </header>
+      <main class="subscreen-scroll legal-scroll">
+        <section class="legal-card">
+          <h2>TERMOS DE USO — KONEAT START</h2>
+          <p>Bem-vindo ao KONEAT Lite, uma rede social criada para conectar pessoas, compartilhar conteúdos e promover interações em um ambiente seguro e respeitoso.</p>
+          <p>Ao criar uma conta ou utilizar a plataforma, você declara que leu e concorda com estes Termos de Uso e com as políticas complementares do KONEAT.</p>
+          <ol>
+            <li><strong>Uso da plataforma:</strong> O usuário compromete-se a utilizar o KONEAT de maneira legal, responsável e respeitosa, sem prejudicar outros usuários ou comprometer a segurança da rede.</li>
+            <li><strong>Informações verdadeiras:</strong> É proibido utilizar a plataforma para fraudes, falsidade de identidade, personificação de terceiros ou criação de perfis destinados a enganar outras pessoas.</li>
+            <li><strong>Responsabilidade pelo conteúdo:</strong> Cada usuário é responsável pelo conteúdo que publica, incluindo textos, fotos, vídeos, comentários e mensagens, devendo respeitar a legislação aplicável e os direitos de terceiros.</li>
+            <li><strong>Cumprimento das regras:</strong> O KONEAT poderá remover conteúdos, limitar funcionalidades, suspender ou encerrar contas que violem estes Termos ou as políticas da plataforma.</li>
+            <li><strong>Atualizações:</strong> Estes Termos poderão ser atualizados para acompanhar mudanças na plataforma, na legislação e nas medidas de segurança.</li>
+          </ol>
+        </section>
+
+        <section class="legal-card">
+          <h2>DIRETRIZES DA COMUNIDADE</h2>
+          <p>O KONEAT Lite valoriza a liberdade de expressão, o respeito e a convivência entre pessoas com opiniões diferentes.</p>
+          <p><strong>Não permitimos:</strong></p>
+          <ul>
+            <li>Ofensas direcionadas, humilhação, assédio ou perseguição a outros usuários.</li>
+            <li>Ameaças, intimidação ou incentivo à violência.</li>
+            <li>Discurso de ódio ou ataques contra pessoas por características protegidas pela legislação.</li>
+            <li>Divulgação de informações privadas de terceiros sem autorização.</li>
+            <li>Perfis falsos utilizados para enganar, fraudar ou prejudicar outras pessoas.</li>
+            <li>Conteúdos que incentivem atividades ilegais ou violem os direitos de terceiros.</li>
+          </ul>
+        </section>
+
+        <section class="legal-card">
+          <h2>POLÍTICA DE CONTEÚDO E SEGURANÇA</h2>
+          <p>Para proteger a comunidade, o KONEAT Lite não permite a publicação, distribuição ou promoção de determinados conteúdos proibidos:</p>
+          <ol>
+            <li>Exploração ou abuso sexual infantil.</li>
+            <li>Conteúdo sexual ilegal ou não consensual.</li>
+            <li>Ameaças sérias ou incentivo à violência.</li>
+            <li>Fraudes, golpes, phishing, malware e links maliciosos.</li>
+            <li>Spam, solicitações fraudulentas e manipulação de métricas.</li>
+          </ol>
+        </section>
+
+        <section class="legal-card">
+          <h2>POLÍTICA DE PUBLICIDADE</h2>
+          <p>O KONEAT Lite permite campanhas publicitárias e ações comerciais autorizadas, com o objetivo de conectar empresas, profissionais, marcas e público.</p>
+          <ul>
+            <li><strong>Transparência:</strong> Anúncios deverão ser identificados como publicidade ou conteúdo patrocinado.</li>
+            <li><strong>Práticas proibidas:</strong> Não são permitidos anúncios que promovam golpes, produtos ilegais ou alegações enganosas.</li>
+          </ul>
+        </section>
+      </main>
+      <div class="legal-footer-bar">
+        <input type="checkbox" id="chkTermos" class="legal-check-muted" checked disabled>
+        <label for="chkTermos">Eu concordo com os Termos de Uso do Koneat.</label>
+      </div>
+    </section>
+
+    <!-- ================= 10. DELETAR MINHA CONTA ================= -->
+    <section id="screen-deletar-conta" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Deletar minha conta</h1>
+      </header>
+      <main class="subscreen-scroll" style="padding: 8px 20px 32px;">
+        <h2 class="delete-intro-title">Excluir ou desativar?</h2>
+        <p class="delete-intro-desc">
+          Se quiser sair do <strong>KONEAT</strong> temporariamente, apenas desative sua conta. Se você optar por excluir sua conta, não será possível recuperá-la após 30 de dias.
+        </p>
+
+        <div>
+          <div class="delete-choice-item" onclick="openAccountSheet('deactivate')">
+            <div>
+              <div class="row-title">Desativar conta</div>
+              <div class="row-desc">Ninguém pode ver sua conta, inclusive todo o conteúdo que está armazenado nela. Reative sua conta e recupere todo o conteúdo a qualquer momento.</div>
+            </div>
+            <div class="chevron-right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="delete-choice-item" onclick="openAccountSheet('delete')">
+            <div>
+              <div class="row-title">Excluir conta permanentemente</div>
+              <div class="row-desc">Sua conta e conteúdo serão excluídos permanentemente. Você pode cancelar a solicitação de exclusão reativando sua conta em 30 dias.</div>
+            </div>
+            <div class="chevron-right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- BOTTOM-SHEET DESATIVAR / EXCLUIR CONTA -->
+      <div class="sheet-backdrop" id="sheetDelete" onclick="if(event.target===this) closeDeleteSheet()">
+        <div class="bottom-sheet">
+          <div class="sheet-handle"></div>
+          <h2 class="sheet-title" id="sheetAccountTitle">Excluir conta</h2>
+          <p class="sheet-desc" id="sheetAccountDesc">Para sua segurança, digite sua senha de acesso para confirmar a exclusão definitiva da conta.</p>
+          <div class="delete-form-group">
+            <label class="delete-label">Digite sua senha / PIN</label>
+            <input type="password" id="deletePasswordInput" class="delete-input" placeholder="Sua senha atual">
+          </div>
+          <div class="sheet-corner-actions">
+            <button type="button" class="btn-save-pill" id="btnConfirmAccountAction" onclick="confirmAccountAction()">Confirmar exclusão</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11. PEDIR AJUDA ================= -->
+    <section id="screen-ajuda" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Central de ajuda</h1>
+      </header>
+      <main class="subscreen-scroll" style="padding: 8px 18px 96px;">
+        <h2 class="help-hero-title">Como podemos ajudar?</h2>
+
+        <div class="help-quick-card" onclick="selectHelpTopic('Tem pessoas se passando por você?')">
+          <div class="help-quick-left">
+            <div class="help-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><circle cx="12" cy="16" r="0.8" fill="currentColor"></circle></svg>
+            </div>
+            <span class="help-quick-text">Tem pessoas se passando por você?</span>
+          </div>
+          <div class="chevron-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="help-quick-card" onclick="selectHelpTopic('Tem pessoas espalhando fekes?')">
+          <div class="help-quick-left">
+            <div class="help-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><line x1="6.3" y1="6.3" x2="17.7" y2="17.7"></line></svg>
+            </div>
+            <span class="help-quick-text">Tem pessoas espalhando fekes?</span>
+          </div>
+          <div class="chevron-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="help-quick-card" onclick="selectHelpTopic('Tá com algum problema nos posts?')">
+          <div class="help-quick-left">
+            <div class="help-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="17" r="0.8" fill="currentColor"></circle></svg>
+            </div>
+            <span class="help-quick-text">Tá com algum problema nos posts?</span>
+          </div>
+          <div class="chevron-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="help-notice-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <div class="help-notice-divider"></div>
+          <span>Se for qualquer outro assunto fale com a nossa equipe da Koneat.</span>
+        </div>
+
+        <div class="form-field-group">
+          <label class="form-field-label" for="helpEmailInput">Digite seu e-mail</label>
+          <div class="form-input-with-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <input type="email" id="helpEmailInput" class="form-input-pill" placeholder="seu@email.com">
+          </div>
+        </div>
+
+        <div class="form-field-group">
+          <label class="form-field-label" for="helpTopicSelect">Assunto</label>
+          <select id="helpTopicSelect" class="form-select-pill">
+            <option value="">Selecione um assunto</option>
+            <option value="Tem pessoas se passando por você?">Tem pessoas se passando por você?</option>
+            <option value="Tem pessoas espalhando fekes?">Tem pessoas espalhando fekes?</option>
+            <option value="Tá com algum problema nos posts?">Tá com algum problema nos posts?</option>
+            <option value="Outro assunto">Outro assunto</option>
+          </select>
+        </div>
+      </main>
+      <div class="floating-save-wrap">
+        <button type="button" class="btn-save-pill" onclick="submitSupport()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          <span>Enviar ao suporte</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 12. QUERO SAIR ================= -->
+    <section id="screen-sair" class="screen">
+      <header class="sub-header">
+        <button type="button" class="icon-btn" onclick="go('config')" aria-label="Voltar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1 class="sub-header-title">Quero sair</h1>
+      </header>
+      <main class="logout-body">
+        <h2 class="logout-title">Deseja sair da sua conta?</h2>
+        <p class="logout-text">Ao sair, você perderá o acesso à sua conta, mas seu perfil e seus dados continuarão salvos.</p>
+        <p class="logout-text">Você será direcionado para a tela de login o início.</p>
+      </main>
+      <div class="floating-save-wrap">
+        <button type="button" class="btn-save-pill" onclick="toast('Sessão encerrada')">Sair</button>
+      </div>
+    </section>
+
+    <div id="miniToast" class="mini-toast"></div>
+  </div>
+
+  <script>
+    let selectedLanguage = 'Português (Brasil)';
+    let selectedPrivacy = 'Conta privada';
+    let accountSheetMode = 'delete';
+
+    function go(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + screenId);
+      if (target) target.classList.add('active');
+    }
+
+    function saveNotifications() {
+      const enabledCount = document.querySelectorAll('.notif-toggle:checked').length;
+      const sub = document.getElementById('statusNotifText');
+      sub.textContent = enabledCount > 0 ? 'Ativadas' : 'Desativadas';
+      sub.style.display = 'block';
+      toast('Notificações salvas');
+    }
+
+    function choosePrivacyCard(el) {
+      document.querySelectorAll('#screen-privacidade-conta .choice-card-item').forEach(item => {
+        item.classList.remove('selected');
+      });
+      el.classList.add('selected');
+      selectedPrivacy = el.dataset.privacy;
+    }
+
+    function savePrivacy() {
+      const sub = document.getElementById('statusPrivText');
+      sub.textContent = selectedPrivacy;
+      sub.style.display = 'block';
+      document.getElementById('ccStatus').textContent =
+        selectedPrivacy === 'Conta privada' ? 'Privada' : 'Pública';
+      toast('Alterações salvas');
+    }
+
+    function chooseLangCard(el) {
+      document.querySelectorAll('#screen-idiomas .choice-card-item').forEach(item => {
+        item.classList.remove('selected');
+      });
+      el.classList.add('selected');
+      selectedLanguage = el.dataset.lang;
+    }
+
+    function saveLanguage() {
+      const sub = document.getElementById('subtitleIdioma');
+      sub.textContent = selectedLanguage;
+      sub.style.display = 'block';
+      toast('Idioma salvo: ' + selectedLanguage);
+    }
+
+    function clearMetric(elementId, label) {
+      const el = document.getElementById(elementId);
+      if (el) el.textContent = '0';
+      toast(label + ' zerado');
+    }
+
+    function switchBlockTab(e, tabId) {
+      document.querySelectorAll('#screen-bloqueios .tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#screen-bloqueios .tab-panel').forEach(p => p.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function openAccountSheet(mode) {
+      accountSheetMode = mode;
+      const titleEl = document.getElementById('sheetAccountTitle');
+      const descEl = document.getElementById('sheetAccountDesc');
+      const btnEl = document.getElementById('btnConfirmAccountAction');
+
+      if (mode === 'deactivate') {
+        titleEl.textContent = 'Desativar conta';
+        descEl.textContent = 'Para sua segurança, digite sua senha de acesso para confirmar a desativação temporária da conta.';
+        btnEl.textContent = 'Confirmar desativação';
+      } else {
+        titleEl.textContent = 'Excluir conta';
+        descEl.textContent = 'Para sua segurança, digite sua senha de acesso para confirmar a exclusão definitiva da conta.';
+        btnEl.textContent = 'Confirmar exclusão';
+      }
+
+      document.getElementById('deletePasswordInput').value = '';
+      document.getElementById('sheetDelete').classList.add('show');
+    }
+
+    function closeDeleteSheet() {
+      document.getElementById('sheetDelete').classList.remove('show');
+      document.getElementById('deletePasswordInput').value = '';
+    }
+
+    function confirmAccountAction() {
+      const pass = document.getElementById('deletePasswordInput').value.trim();
+      if (!pass) {
+        toast('Digite sua senha para confirmar');
+        return;
+      }
+      const msg = accountSheetMode === 'deactivate'
+        ? 'Conta desativada temporariamente'
+        : 'Solicitação de exclusão enviada';
+      closeDeleteSheet();
+      toast(msg);
+    }
+
+    function selectHelpTopic(topic) {
+      document.getElementById('helpTopicSelect').value = topic;
+      toast('Assunto selecionado');
+    }
+
+    function submitSupport() {
+      const email = document.getElementById('helpEmailInput').value.trim();
+      const topic = document.getElementById('helpTopicSelect').value;
+      if (!email) {
+        toast('Digite seu e-mail');
+        return;
+      }
+      if (!topic) {
+        toast('Selecione um assunto');
+        return;
+      }
+      toast('Solicitação enviada ao suporte');
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('miniToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+  </script>
+</body>
+</html>
